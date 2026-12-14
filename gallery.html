@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9Q7EGCTQYB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9Q7EGCTQYB');
+  gtag('config', 'AW-18612101647');
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.form-success').forEach(function (el) {
+      new MutationObserver(function () {
+        if (!el.hidden && !el.dataset.leadFired) {
+          el.dataset.leadFired = '1';
+          gtag('event', 'generate_lead');
+        }
+      }).observe(el, { attributes: true, attributeFilter: ['hidden'] });
+    });
+  });
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gallery | Red Agave Landscaping Before and After</title>
@@ -388,7 +408,7 @@
     <div class="footer-start">
       <h3>GET STARTED</h3>
       <ul>
-        <li><a href="tel:+19284338672">Call (928) 433-8672</a></li>
+        <li><a href="tel:+19284338672" onclick="gtag('event','conversion',{'send_to':'AW-18612101647/cuppCLWQwMwdEI_E-KpF'})">Call (928) 433-8672</a></li>
         <li>1217 E Almeria Rd, Phoenix, AZ</li>
         <li>Mon–Fri: 7:00 AM – 4:00 PM</li>
         <li>Free on-site estimates</li>
